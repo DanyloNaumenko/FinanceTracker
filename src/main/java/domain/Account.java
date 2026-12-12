@@ -1,14 +1,19 @@
 package domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Account {
 
     public Account(int initialMainBalance, int initialSavingsBalance) {
         mainBalance = initialMainBalance;
         savingsBalance = initialSavingsBalance;
+        transactions = new ArrayList<>();
     }
 
     private int mainBalance;
     private int savingsBalance;
+    private final ArrayList<Transaction> transactions;
 
 
     public int getMainBalance() {
@@ -16,6 +21,9 @@ public class Account {
     }
     public int getSavings() {
         return savingsBalance;
+    }
+    public List<Transaction> getTransactions() {
+        return List.copyOf(transactions);
     }
 
     public boolean deposit(int value) {
