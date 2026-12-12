@@ -6,21 +6,25 @@ import domain.enums.TransactionType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Account {
 
     public Account(int initialMainBalance, int initialSavingsBalance) {
+        id = UUID.randomUUID();
         mainBalance = initialMainBalance;
         savingsBalance = initialSavingsBalance;
         transactions = new ArrayList<>();
         logger = new ConsoleLogger();
     }
 
+    private final UUID id;
     private final ILogger logger;
     private final ArrayList<Transaction> transactions;
     private int mainBalance;
     private int savingsBalance;
 
+    public UUID getId() {return id; }
     public int getMainBalance() {
         return mainBalance;
     }
@@ -36,7 +40,7 @@ public class Account {
         Transaction transaction;
 
         try {
-            transaction = new Transaction(value, TransactionType.INCOME, description);
+            transaction = new Transaction(value, TransactionType.INCOME, description, UUID.randomUUID());
             transactions.add(transaction);
         } catch (IllegalArgumentException ex) {
             logger.Log(ex.getMessage());
@@ -51,7 +55,7 @@ public class Account {
         Transaction transaction;
 
         try {
-            transaction = new Transaction(value, TransactionType.EXPENSE, description);
+            transaction = new Transaction(value, TransactionType.EXPENSE, description, UUID.randomUUID());
             transactions.add(transaction);
         } catch (IllegalArgumentException ex) {
             logger.Log(ex.getMessage());
@@ -61,13 +65,13 @@ public class Account {
         mainBalance -= value;
         return transaction;
     }
-    public boolean transfer_to_savings(int value) {
+    public boolean transferToSavings(int value) {
         if(value <= 0) return false;
         mainBalance -= value;
         savingsBalance += value;
         return true;
     }
-    public boolean transfer_to_main(int value) {
+    public boolean transferToMain(int value) {
         if(value <= 0) return false;
         savingsBalance -= value;
         mainBalance += value;
