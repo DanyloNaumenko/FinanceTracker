@@ -21,8 +21,6 @@ public class Account {
     private int mainBalance;
     private int savingsBalance;
 
-
-
     public int getMainBalance() {
         return mainBalance;
     }
@@ -34,9 +32,9 @@ public class Account {
     }
 
     public Transaction deposit(int value, String description) {
-        if(value <= 0) return null;
-        Transaction transaction = null;
-        mainBalance += value;
+
+        Transaction transaction;
+
         try {
             transaction = new Transaction(value, TransactionType.INCOME, description);
             transactions.add(transaction);
@@ -44,12 +42,14 @@ public class Account {
             logger.Log(ex.getMessage());
             return null;
         }
+
+        mainBalance += value;
         return transaction;
     }
     public Transaction withdraw(int value, String description) {
-        if(value <= 0) return null;
-        Transaction transaction = null;
-        mainBalance -= value;
+
+        Transaction transaction;
+
         try {
             transaction = new Transaction(value, TransactionType.EXPENSE, description);
             transactions.add(transaction);
@@ -57,6 +57,8 @@ public class Account {
             logger.Log(ex.getMessage());
             return null;
         }
+
+        mainBalance -= value;
         return transaction;
     }
     public boolean transfer_to_savings(int value) {

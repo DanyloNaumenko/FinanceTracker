@@ -8,6 +8,6 @@ public record Transaction(
         String description
 ) {
     public Transaction {
-        if(amount >= 0) throw new IllegalArgumentException("Amount of transaction can not be <= 0.");
+        if(amount <= 0) throw new IllegalArgumentException("Amount of transaction can not be <= 0.");
     }
 }
