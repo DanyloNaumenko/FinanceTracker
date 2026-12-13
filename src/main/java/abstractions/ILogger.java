@@ -1,5 +1,5 @@
 package abstractions;
 
 public interface ILogger {
-    public void Log(String message);
+    void Log(String message);
 }

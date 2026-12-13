@@ -2,6 +2,8 @@ package domain;
 
 import Utilities.ConsoleLogger;
 import abstractions.ILogger;
+import abstractions.IStorage;
+import data.LocalTransactionStorage;
 import domain.enums.TransactionType;
 
 import java.util.ArrayList;
@@ -14,20 +16,21 @@ public class Account {
         id = UUID.randomUUID();
         mainBalance = initialMainBalance;
         savingsBalance = initialSavingsBalance;
-        transactions = new ArrayList<>();
         logger = new ConsoleLogger();
+        storage = LocalTransactionStorage.create();
     }
 
     private final ILogger logger;
+    private final IStorage<Transaction> storage;
+
     private final UUID id;
-    private final ArrayList<Transaction> transactions;
     private int mainBalance;
     private int savingsBalance;
 
     public UUID getId() { return id; }
     public int getMainBalance() { return mainBalance; }
     public int getSavings() { return savingsBalance; }
-    public List<Transaction> getTransactions() { return List.copyOf(transactions); }
+    public List<Transaction> getTransactions() { return storage.getAll(); }
 
     public Transaction deposit(int value, String description) {
 
@@ -35,7 +38,7 @@ public class Account {
 
         try {
             transaction = new Transaction(value, TransactionType.INCOME, description, UUID.randomUUID());
-            transactions.add(transaction);
+            storage.add(transaction);
         } catch (IllegalArgumentException ex) {
             logger.Log(ex.getMessage());
             return null;
@@ -51,7 +54,7 @@ public class Account {
 
         try {
             transaction = new Transaction(value, TransactionType.EXPENSE, description, UUID.randomUUID());
-            transactions.add(transaction);
+            storage.add(transaction);
         } catch (IllegalArgumentException ex) {
             logger.Log(ex.getMessage());
             return null;
