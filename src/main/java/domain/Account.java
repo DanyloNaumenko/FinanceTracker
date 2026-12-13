@@ -18,22 +18,16 @@ public class Account {
         logger = new ConsoleLogger();
     }
 
-    private final UUID id;
     private final ILogger logger;
+    private final UUID id;
     private final ArrayList<Transaction> transactions;
     private int mainBalance;
     private int savingsBalance;
 
-    public UUID getId() {return id; }
-    public int getMainBalance() {
-        return mainBalance;
-    }
-    public int getSavings() {
-        return savingsBalance;
-    }
-    public List<Transaction> getTransactions() {
-        return List.copyOf(transactions);
-    }
+    public UUID getId() { return id; }
+    public int getMainBalance() { return mainBalance; }
+    public int getSavings() { return savingsBalance; }
+    public List<Transaction> getTransactions() { return List.copyOf(transactions); }
 
     public Transaction deposit(int value, String description) {
 
@@ -50,6 +44,7 @@ public class Account {
         mainBalance += value;
         return transaction;
     }
+
     public Transaction withdraw(int value, String description) {
 
         Transaction transaction;
@@ -65,16 +60,24 @@ public class Account {
         mainBalance -= value;
         return transaction;
     }
+
     public boolean transferToSavings(int value) {
+
         if(value <= 0) return false;
+
         mainBalance -= value;
         savingsBalance += value;
+
         return true;
     }
+
     public boolean transferToMain(int value) {
+
         if(value <= 0) return false;
+
         savingsBalance -= value;
         mainBalance += value;
+
         return true;
     }
 }
